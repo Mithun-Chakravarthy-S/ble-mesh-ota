@@ -31,5 +31,7 @@
     "--background-index",
     "--query-driver=**",
     "--compile-commands-dir=c:\\Users\\Mithun Chakravarthy\\OneDrive\\Documents\\PROJECT_BLE+OTA_update\\ble-mesh-ota\\build"
-  ]
+  ],
+  "idf.portWin": "COM4",
+  "idf.flashType": "JTAG"
 }
