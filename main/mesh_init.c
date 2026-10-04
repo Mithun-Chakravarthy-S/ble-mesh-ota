@@ -16,7 +16,7 @@
 
 #define CID_ESP 0x02E5
 
-static uint8_t dev_uuid[16];
+static uint8_t dev_uuid[16] = { 0x32, 0x10 };
 
 /* Current on/off state of this node, toggled via mesh commands */
 static uint8_t onoff_state = 0x0;
@@ -116,6 +116,16 @@ esp_err_t ble_mesh_init(void)
 {
     esp_err_t err;
 
+    const uint8_t *addr = esp_bt_dev_get_address();
+    if (addr == NULL) {
+        ESP_LOGE(TAG, "BT address not available");
+        return ESP_FAIL;
+    }
+    memcpy(dev_uuid + 2, addr, 6);
+    ESP_LOGI(TAG, "Device UUID starts with: %02x%02x %02x:%02x:%02x:%02x:%02x:%02x",
+             dev_uuid[0], dev_uuid[1], addr[0], addr[1], addr[2], addr[3], addr[4], addr[5]);
+
+    esp_ble_mesh_register_prov_callback(ble_mesh_provisioning_cb);
     esp_ble_mesh_register_prov_callback(ble_mesh_provisioning_cb);
     esp_ble_mesh_register_generic_server_callback(ble_mesh_generic_server_cb);
 
